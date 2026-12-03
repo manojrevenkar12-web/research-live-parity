@@ -31,6 +31,7 @@ export function DesignLadder({ study, model, selected, onSelect }: Props) {
   const max = Math.max(...rows.map((r) => r.us_per_prediction));
   const chosen = study.gate.chosen[model];
   return (
+    <div className={s.scroll}>
     <table className={s.table}>
       <caption className="sr-only">Live designs for the {model} model, fastest first</caption>
       <thead>
@@ -89,5 +90,6 @@ export function DesignLadder({ study, model, selected, onSelect }: Props) {
         })}
       </tbody>
     </table>
+    </div>
   );
 }

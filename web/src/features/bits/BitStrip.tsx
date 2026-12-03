@@ -46,7 +46,7 @@ export function BitStrip({ refValue, liveValue, liveLabel }: Props) {
       <div className={s.fields} aria-hidden="true">
         <span />
         <div className={s.fieldNames}>
-          <span style={{ width: 18 + 8 }}>sign</span>
+          <span style={{ width: 16 + 10 }} title="sign">±</span>
           <span style={{ width: 8 * 18 + 8 }}>exponent</span>
           <span>mantissa</span>
         </div>
