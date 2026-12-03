@@ -1,0 +1,81 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+.table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.table td {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.num {
+  text-align: right;
+}
+.row {
+  cursor: pointer;
+}
+.row:hover td {
+  background: var(--panel);
+}
+.selected td {
+  background: var(--panel);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+.label {
+  font-weight: 600;
+  font-size: var(--step-0);
+}
+.labelButton {
+  all: unset;
+  cursor: pointer;
+}
+.labelButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.barCell {
+  width: 32%;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.bar {
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  background: var(--bar);
+}
+.chosen .bar {
+  background: var(--bar-chosen);
+}
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ships {
+  color: var(--ships);
+}
+.blocked {
+  color: var(--blocked);
+}
+.reasons {
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  max-width: 48ch;
+}
+@media (max-width: 720px) {
+  .hideSmall {
+    display: none;
+  }
+}

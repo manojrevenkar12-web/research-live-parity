@@ -1,0 +1,24 @@
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+.item {
+  display: grid;
+  gap: var(--space-1);
+}
+.item dt {
+  font-weight: 600;
+}
+.item dd {
+  margin: 0;
+  color: var(--ink-muted);
+}
+.yes {
+  color: var(--ships);
+  font-weight: 600;
+}
+.no {
+  color: var(--blocked);
+  font-weight: 600;
+}

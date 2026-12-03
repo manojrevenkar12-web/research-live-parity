@@ -1,0 +1,34 @@
+# Training, serving designs and the release gate. Only src/rlp/lab, train and serve read this file.
+features: 16
+train:
+  batch: 512
+  lr: 0.002
+  epochs: 6
+  hidden: 128
+  attention: {d_model: 48, heads: 4, context: 32}
+  sweep: {lrs: [0.001, 0.002, 0.004], hiddens: [64, 128], rungs: [1, 2, 4], keep: 0.5}
+serve:
+  pad_to: 8                 # the shape a fixed-shape micro-batch always runs at
+  microbatch_max: 6         # instruments ticking in the same coalescing window
+  latency_ticks: 1500       # live ticks timed per design
+  warmup: 200
+  threads: 1
+designs:
+  mlp:
+    - {name: research, label: "Backtest: whole day, batch 512, FP32", kind: reference}
+    - {name: eager_b1, label: "Live, one tick at a time, FP32", kind: batch1}
+    - {name: microbatch, label: "Live, micro-batched across instruments", kind: microbatch}
+    - {name: fixed_shape, label: "Live, micro-batch padded to a fixed shape", kind: fixed_shape}
+    - {name: compiled, label: "Live, torch.compile, one tick", kind: compiled}
+    - {name: bf16, label: "Live, BF16 autocast", kind: bf16}
+    - {name: int8, label: "Live, INT8 weights (per channel)", kind: int8}
+    - {name: incremental_features, label: "Live, hand-written incremental features", kind: incremental}
+  attention:
+    - {name: research, label: "Backtest: recompute every window, batch 512", kind: reference}
+    - {name: recompute, label: "Live, recompute the window each tick", kind: recompute}
+    - {name: kv_cache, label: "Live, KV cache", kind: kv_cache}
+    - {name: kv_cache_fixed, label: "Live, KV cache, keys computed at a fixed shape", kind: kv_cache_fixed}
+gate:
+  max_decision_flips: 0     # per test day: a live decision that differs from the backtest's
+  exact: true               # the platform ships only bit-exact paths unless a tolerance is approved
+  p99_budget_us: 1000       # per call, on the measuring machine (Python on a shared 2-vCPU VM)

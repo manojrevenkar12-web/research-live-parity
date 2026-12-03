@@ -1,0 +1,46 @@
+:root {
+  /* surfaces */
+  --paper: #edf0f2;
+  --panel: #f8fafb;
+  --rule: #c9d1d8;
+  /* ink */
+  --ink: #16202b;
+  --ink-muted: #56626e;
+  /* bits: same bit, different bit */
+  --bit-same: #2f5d8a;
+  --bit-same-soft: #dbe5ef;
+  --bit-diff: #a3195b;
+  --bit-diff-soft: #f6dde8;
+  /* gate status (reserved; always with icon + label) */
+  --ships: #1f7a4d;
+  --blocked: #b42318;
+  /* bars */
+  --bar: #8a9aab;
+  --bar-chosen: #16202b;
+  --focus: #2f5d8a;
+
+  --font: "Archivo Variable", system-ui, sans-serif;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-3: 2.25rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --radius: 3px;
+
+  --dur-quick: 180ms;
+  --dur-standard: 280ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  /* chart series (validated: scripts/validate_palette.js, light, surface #f8fafb) */
+  --series-1: #2a6bb0;
+  --series-2: #c27c0e;
+}

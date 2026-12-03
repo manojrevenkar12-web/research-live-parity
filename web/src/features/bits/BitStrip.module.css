@@ -1,0 +1,72 @@
+.strip {
+  display: grid;
+  gap: var(--space-2);
+}
+.row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 8.5rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+.who {
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+.value {
+  font-size: var(--step--1);
+  text-align: right;
+}
+.bits {
+  display: flex;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.field {
+  display: flex;
+  gap: 2px;
+  padding-right: var(--space-2);
+}
+.bit {
+  width: 16px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bit-same-soft);
+  color: var(--bit-same);
+}
+.diff {
+  background: var(--bit-diff);
+  color: #fff;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 8.5rem;
+  gap: var(--space-3);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+.fieldNames {
+  display: flex;
+  gap: 2px;
+}
+.caption {
+  margin-top: var(--space-2);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+@media (max-width: 720px) {
+  .row,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .value {
+    text-align: left;
+  }
+  .bit {
+    width: 8px;
+    font-size: 0;
+  }
+}

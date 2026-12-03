@@ -1,0 +1,22 @@
+# The simulated market. Only src/rlp/market reads this file. Every number is an assumption.
+ticks_per_day: 4000
+instruments: 6
+horizon: 20            # ticks ahead the model predicts
+window: 50             # ticks the features look back over
+signal:
+  persistence: 0.97     # AR(1) coefficient of the hidden alpha
+  noise: 0.25
+  impact: 0.006         # how much alpha moves the mid per tick
+  tight_spread_boost: 0.8  # alpha matters more when the spread is one tick
+book:
+  imbalance_noise: [1.2, 1.6, 2.0]   # level 1, 2, 3
+  trade_rate: 0.35
+  trade_sign_noise: 0.8
+regimes:
+  calm: {vol: 0.06, spread_probs: [0.7, 0.2, 0.1]}
+  busy: {vol: 0.11, spread_probs: [0.45, 0.35, 0.2]}
+splits:
+  dev: {train_days: 4, valid_days: 1, test_days: 1, regime: calm}
+  heldout: {train_days: 4, valid_days: 1, test_days: 2, regime: busy}
+cost: 0.05             # cost per trade in price units
+threshold: 0.15

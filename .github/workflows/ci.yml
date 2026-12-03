@@ -1,0 +1,42 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the held-out check reads the lock's history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: install (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: lint
+        run: ruff check src tests && ruff format --check src tests
+      - name: types
+        run: mypy src
+      - name: tests (bit-exact checks run on this runner's CPU, not the measuring machine)
+        run: pytest -q
+      - name: reports are generated, not edited
+        if: matrix.python == '3.12'
+        run: |
+          rlp report
+          git diff --exit-code -- REPORT.md README.md web/public/data/report.json
+      - name: the committed studies ship a design that passes the gate
+        run: rlp gate dev && (test ! -f reports/heldout.json || rlp gate heldout || echo "held-out gate reported as it came out (ADR 0003)")
+      - name: the held-out run happened once
+        run: |
+          if [ -f reports/heldout.lock ]; then
+            n=$(git log --format=%H --no-renames -- reports/heldout.lock | wc -l)
+            echo "heldout.lock commits: $n"; test "$n" -eq 1
+          fi
