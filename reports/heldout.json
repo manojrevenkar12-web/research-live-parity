@@ -1,0 +1,849 @@
+{
+ "split": "heldout",
+ "seeds": [
+  101,
+  102
+ ],
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "torch": "2.15.0+cu132",
+  "threads": 1,
+  "python": "3.13.18"
+ },
+ "per_seed": [
+  {
+   "seed": 101,
+   "train_seconds": 13.80336856842041,
+   "training": {
+    "resume_bit_exact": true,
+    "resume_hash": "64d38b15e2279b09",
+    "ddp_max_param_diff": 1.0710209608078003e-07,
+    "ddp_decision_agreement": 1.0,
+    "ddp_bit_exact": false
+   },
+   "sweep": {
+    "chosen": [
+     0.002,
+     128
+    ],
+    "grid_best": [
+     0.004,
+     64
+    ],
+    "epochs_halving": 13,
+    "epochs_grid": 24
+   },
+   "designs": {
+    "mlp/eager_b1": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 7380,
+      "max_abs": 2.980232238769531e-07,
+      "flips": 0,
+      "trades_ref": 12963,
+      "pnl_ref": 1348.9747627498914,
+      "pnl_live": 1348.9747627498914
+     },
+     "latency": {
+      "p50_us": 37.283,
+      "p99_us": 121.42916999999997,
+      "us_per_prediction": 45.09487716666667,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": 0.009625233709812164,
+      "live": 0.009625237435102463
+     }
+    },
+    "mlp/microbatch": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 13527,
+      "max_abs": 3.166496753692627e-07,
+      "flips": 0,
+      "trades_ref": 12963,
+      "pnl_ref": 1348.9747627498914,
+      "pnl_live": 1348.9747627498914
+     },
+     "latency": {
+      "p50_us": 51.787,
+      "p99_us": 160.0981500000001,
+      "us_per_prediction": 21.90047977777778,
+      "calls": 6466
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": 0.009625233709812164,
+      "live": 0.009625237435102463
+     }
+    },
+    "mlp/fixed_shape": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 47412,
+      "max_abs": 0.0,
+      "flips": 0,
+      "trades_ref": 12963,
+      "pnl_ref": 1348.9747627498914,
+      "pnl_live": 1348.9747627498914
+     },
+     "latency": {
+      "p50_us": 65.707,
+      "p99_us": 194.24155000000013,
+      "us_per_prediction": 27.416971999999998,
+      "calls": 6466
+     },
+     "example": null
+    },
+    "mlp/compiled": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 5755,
+      "max_abs": 3.0174851417541504e-07,
+      "flips": 0,
+      "trades_ref": 12963,
+      "pnl_ref": 1348.9747627498914,
+      "pnl_live": 1348.9747627498914
+     },
+     "latency": {
+      "p50_us": 45.394,
+      "p99_us": 151.00009999999966,
+      "us_per_prediction": 54.34427711111111,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": 0.009625233709812164,
+      "live": 0.009625226259231567
+     }
+    },
+    "mlp/bf16": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 1,
+      "max_abs": 0.004757940769195557,
+      "flips": 68,
+      "trades_ref": 12963,
+      "pnl_ref": 1348.9747627498914,
+      "pnl_live": 1348.9640274251124
+     },
+     "latency": {
+      "p50_us": 86.2325,
+      "p99_us": 300.82617999999997,
+      "us_per_prediction": 112.01538744444444,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": 0.009625233709812164,
+      "live": 0.009521484375
+     }
+    },
+    "mlp/int8": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 0,
+      "max_abs": 0.0054200924932956696,
+      "flips": 114,
+      "trades_ref": 12963,
+      "pnl_ref": 1348.9747627498914,
+      "pnl_live": 1343.6087195922496
+     },
+     "latency": {
+      "p50_us": 42.1355,
+      "p99_us": 142.94147999999913,
+      "us_per_prediction": 51.080779444444445,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": 0.009625233709812164,
+      "live": 0.009130209684371948
+     }
+    },
+    "mlp/incremental_features": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 1038,
+      "max_abs": 2.9653310775756836e-06,
+      "flips": 0,
+      "trades_ref": 12963,
+      "pnl_ref": 1348.9747627498914,
+      "pnl_live": 1348.9747627498914
+     },
+     "latency": {
+      "p50_us": 36.293,
+      "p99_us": 90.23733999999995,
+      "us_per_prediction": 40.76039522222223,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": 0.009625233709812164,
+      "live": 0.00962521880865097
+     }
+    },
+    "attention/recompute": {
+     "parity": {
+      "predictions": 47040,
+      "exact": 10821,
+      "max_abs": 2.8312206268310547e-07,
+      "flips": 0,
+      "trades_ref": 11651,
+      "pnl_ref": 551.2294527098542,
+      "pnl_live": 551.2294527098542
+     },
+     "latency": {
+      "p50_us": 107.53450000000001,
+      "p99_us": 414.6709599999995,
+      "us_per_prediction": 140.1889152777778,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 80,
+      "ref": -0.0904909297823906,
+      "live": -0.09049093723297119
+     }
+    },
+    "attention/kv_cache": {
+     "parity": {
+      "predictions": 47040,
+      "exact": 7974,
+      "max_abs": 4.1350722312927246e-07,
+      "flips": 0,
+      "trades_ref": 11651,
+      "pnl_ref": 551.2294527098542,
+      "pnl_live": 551.2294527098542
+     },
+     "latency": {
+      "p50_us": 341.4135,
+      "p99_us": 1073.7931799999997,
+      "us_per_prediction": 143.3843496111111,
+      "calls": 6460
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 80,
+      "ref": -0.0904909297823906,
+      "live": -0.09049097448587418
+     }
+    },
+    "attention/kv_cache_fixed": {
+     "parity": {
+      "predictions": 47040,
+      "exact": 47040,
+      "max_abs": 0.0,
+      "flips": 0,
+      "trades_ref": 11651,
+      "pnl_ref": 551.2294527098542,
+      "pnl_live": 551.2294527098542
+     },
+     "latency": {
+      "p50_us": 302.0825,
+      "p99_us": 733.4416,
+      "us_per_prediction": 117.66047366666668,
+      "calls": 6460
+     },
+     "example": null
+    }
+   },
+   "backtest_unpadded_vs_padded": {
+    "predictions": 47412,
+    "exact": 47393,
+    "max_abs": 2.9802322387695312e-08,
+    "flips": 0,
+    "trades_ref": 12963,
+    "pnl_ref": 1348.9747627498914,
+    "pnl_live": 1348.9747627498914
+   },
+   "model": {
+    "corr_test": 0.18291576475103033,
+    "trade_share": 0.2734117805957794
+   }
+  },
+  {
+   "seed": 102,
+   "train_seconds": 14.556208610534668,
+   "training": {
+    "resume_bit_exact": true,
+    "resume_hash": "46cb697eb815db80",
+    "ddp_max_param_diff": 8.940696716308594e-08,
+    "ddp_decision_agreement": 1.0,
+    "ddp_bit_exact": false
+   },
+   "sweep": {
+    "chosen": [
+     0.001,
+     64
+    ],
+    "grid_best": [
+     0.001,
+     64
+    ],
+    "epochs_halving": 13,
+    "epochs_grid": 24
+   },
+   "designs": {
+    "mlp/eager_b1": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 5073,
+      "max_abs": 3.5762786865234375e-07,
+      "flips": 0,
+      "trades_ref": 11791,
+      "pnl_ref": 739.2571626440183,
+      "pnl_live": 739.2571626440183
+     },
+     "latency": {
+      "p50_us": 37.475,
+      "p99_us": 130.89508,
+      "us_per_prediction": 46.24611011111111,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": -0.03004021942615509,
+      "live": -0.030040238052606583
+     }
+    },
+    "mlp/microbatch": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 10897,
+      "max_abs": 4.5821070671081543e-07,
+      "flips": 0,
+      "trades_ref": 11791,
+      "pnl_ref": 739.2571626440183,
+      "pnl_live": 739.2571626440183
+     },
+     "latency": {
+      "p50_us": 53.1,
+      "p99_us": 284.9371799999998,
+      "us_per_prediction": 25.109800777777778,
+      "calls": 6527
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": -0.03004021942615509,
+      "live": -0.030040230602025986
+     }
+    },
+    "mlp/fixed_shape": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 47412,
+      "max_abs": 0.0,
+      "flips": 0,
+      "trades_ref": 11791,
+      "pnl_ref": 739.2571626440183,
+      "pnl_live": 739.2571626440183
+     },
+     "latency": {
+      "p50_us": 68.8,
+      "p99_us": 207.14391999999995,
+      "us_per_prediction": 29.427300444444448,
+      "calls": 6527
+     },
+     "example": null
+    },
+    "mlp/compiled": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 4222,
+      "max_abs": 3.3155083656311035e-07,
+      "flips": 0,
+      "trades_ref": 11791,
+      "pnl_ref": 739.2571626440183,
+      "pnl_live": 739.2571626440183
+     },
+     "latency": {
+      "p50_us": 42.948,
+      "p99_us": 193.94565999999944,
+      "us_per_prediction": 53.93519966666667,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": -0.03004021942615509,
+      "live": -0.03004024550318718
+     }
+    },
+    "mlp/bf16": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 0,
+      "max_abs": 0.004011631011962891,
+      "flips": 69,
+      "trades_ref": 11791,
+      "pnl_ref": 739.2571626440183,
+      "pnl_live": 745.0053512584336
+     },
+     "latency": {
+      "p50_us": 88.731,
+      "p99_us": 303.50307999999995,
+      "us_per_prediction": 114.43357572222222,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": -0.03004021942615509,
+      "live": -0.030517578125
+     }
+    },
+    "mlp/int8": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 1,
+      "max_abs": 0.005613774061203003,
+      "flips": 118,
+      "trades_ref": 11791,
+      "pnl_ref": 739.2571626440183,
+      "pnl_live": 738.3134082873322
+     },
+     "latency": {
+      "p50_us": 36.812,
+      "p99_us": 107.93286999999987,
+      "us_per_prediction": 43.484569666666665,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": -0.03004021942615509,
+      "live": -0.02940983697772026
+     }
+    },
+    "mlp/incremental_features": {
+     "parity": {
+      "predictions": 47412,
+      "exact": 828,
+      "max_abs": 3.7401914596557617e-06,
+      "flips": 0,
+      "trades_ref": 11791,
+      "pnl_ref": 739.2571626440183,
+      "pnl_live": 739.2571626440183
+     },
+     "latency": {
+      "p50_us": 36.633,
+      "p99_us": 91.29319999999964,
+      "us_per_prediction": 41.18633305555556,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 49,
+      "ref": -0.03004021942615509,
+      "live": -0.03004009649157524
+     }
+    },
+    "attention/recompute": {
+     "parity": {
+      "predictions": 47040,
+      "exact": 10466,
+      "max_abs": 4.172325134277344e-07,
+      "flips": 0,
+      "trades_ref": 15452,
+      "pnl_ref": 839.3289243719936,
+      "pnl_live": 839.3289243719936
+     },
+     "latency": {
+      "p50_us": 106.369,
+      "p99_us": 426.94589999999954,
+      "us_per_prediction": 142.8321456666667,
+      "calls": 18000
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 80,
+      "ref": 0.0286758653819561,
+      "live": 0.028675857931375504
+     }
+    },
+    "attention/kv_cache": {
+     "parity": {
+      "predictions": 47040,
+      "exact": 7881,
+      "max_abs": 4.470348358154297e-07,
+      "flips": 0,
+      "trades_ref": 15452,
+      "pnl_ref": 839.3289243719936,
+      "pnl_live": 839.3289243719936
+     },
+     "latency": {
+      "p50_us": 358.8345,
+      "p99_us": 1035.03789,
+      "us_per_prediction": 148.78742205555557,
+      "calls": 6538
+     },
+     "example": {
+      "instrument": 0,
+      "day": 5,
+      "tick": 80,
+      "ref": 0.0286758653819561,
+      "live": 0.028675850480794907
+     }
+    },
+    "attention/kv_cache_fixed": {
+     "parity": {
+      "predictions": 47040,
+      "exact": 47040,
+      "max_abs": 0.0,
+      "flips": 0,
+      "trades_ref": 15452,
+      "pnl_ref": 839.3289243719936,
+      "pnl_live": 839.3289243719936
+     },
+     "latency": {
+      "p50_us": 388.0915,
+      "p99_us": 938.7063400000002,
+      "us_per_prediction": 150.567027,
+      "calls": 6538
+     },
+     "example": null
+    }
+   },
+   "backtest_unpadded_vs_padded": {
+    "predictions": 47412,
+    "exact": 47387,
+    "max_abs": 2.2351741790771484e-08,
+    "flips": 0,
+    "trades_ref": 11791,
+    "pnl_ref": 739.2571626440183,
+    "pnl_live": 739.2571626440183
+   },
+   "model": {
+    "corr_test": 0.14343160118482357,
+    "trade_share": 0.2486923187971115
+   }
+  }
+ ],
+ "designs": {
+  "mlp/eager_b1": {
+   "predictions": 94824,
+   "exact_share": 0.13132751202227283,
+   "max_abs": 3.5762786865234375e-07,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 2088.2319253939095,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 37.379000000000005,
+   "p99_us": 126.16212499999999,
+   "us_per_prediction": 45.670493638888885,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 49,
+    "ref": 0.009625233709812164,
+    "live": 0.009625237435102463
+   }
+  },
+  "mlp/microbatch": {
+   "predictions": 94824,
+   "exact_share": 0.2575719227199865,
+   "max_abs": 4.5821070671081543e-07,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 2088.2319253939095,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 52.4435,
+   "p99_us": 222.51766499999994,
+   "us_per_prediction": 23.505140277777777,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 49,
+    "ref": 0.009625233709812164,
+    "live": 0.009625237435102463
+   }
+  },
+  "mlp/fixed_shape": {
+   "predictions": 94824,
+   "exact_share": 1.0,
+   "max_abs": 0.0,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 2088.2319253939095,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 67.2535,
+   "p99_us": 200.69273500000003,
+   "us_per_prediction": 28.42213622222222,
+   "example": null
+  },
+  "mlp/compiled": {
+   "predictions": 94824,
+   "exact_share": 0.10521597907702691,
+   "max_abs": 3.3155083656311035e-07,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 2088.2319253939095,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 44.171,
+   "p99_us": 172.47287999999955,
+   "us_per_prediction": 54.13973838888889,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 49,
+    "ref": 0.009625233709812164,
+    "live": 0.009625226259231567
+   }
+  },
+  "mlp/bf16": {
+   "predictions": 94824,
+   "exact_share": 1.0545853370454737e-05,
+   "max_abs": 0.004757940769195557,
+   "flips": 137,
+   "flips_per_10k": 14.44781911752299,
+   "pnl_ref": 2088.2319253939095,
+   "pnl_gap": 5.737453289636505,
+   "pnl_gap_share": 0.0027475172751964473,
+   "p50_us": 87.48175,
+   "p99_us": 302.16463,
+   "us_per_prediction": 113.22448158333333,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 49,
+    "ref": 0.009625233709812164,
+    "live": 0.009521484375
+   }
+  },
+  "mlp/int8": {
+   "predictions": 94824,
+   "exact_share": 1.0545853370454737e-05,
+   "max_abs": 0.005613774061203003,
+   "flips": 232,
+   "flips_per_10k": 24.46637981945499,
+   "pnl_ref": 2088.2319253939095,
+   "pnl_gap": -6.309797514327784,
+   "pnl_gap_share": -0.003021598050292018,
+   "p50_us": 39.473749999999995,
+   "p99_us": 125.4371749999995,
+   "us_per_prediction": 47.28267455555556,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 49,
+    "ref": 0.009625233709812164,
+    "live": 0.009130209684371948
+   }
+  },
+  "mlp/incremental_features": {
+   "predictions": 94824,
+   "exact_share": 0.01967856238926854,
+   "max_abs": 3.7401914596557617e-06,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 2088.2319253939095,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 36.463,
+   "p99_us": 90.76526999999979,
+   "us_per_prediction": 40.9733641388889,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 49,
+    "ref": 0.009625233709812164,
+    "live": 0.00962521880865097
+   }
+  },
+  "attention/recompute": {
+   "predictions": 94080,
+   "exact_share": 0.22626488095238095,
+   "max_abs": 4.172325134277344e-07,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 1390.5583770818478,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 106.95175,
+   "p99_us": 420.80842999999953,
+   "us_per_prediction": 141.51053047222223,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 80,
+    "ref": -0.0904909297823906,
+    "live": -0.09049093723297119
+   }
+  },
+  "attention/kv_cache": {
+   "predictions": 94080,
+   "exact_share": 0.16852678571428573,
+   "max_abs": 4.470348358154297e-07,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 1390.5583770818478,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 350.124,
+   "p99_us": 1054.4155349999999,
+   "us_per_prediction": 146.08588583333335,
+   "example": {
+    "instrument": 0,
+    "day": 5,
+    "tick": 80,
+    "ref": -0.0904909297823906,
+    "live": -0.09049097448587418
+   }
+  },
+  "attention/kv_cache_fixed": {
+   "predictions": 94080,
+   "exact_share": 1.0,
+   "max_abs": 0.0,
+   "flips": 0,
+   "flips_per_10k": 0.0,
+   "pnl_ref": 1390.5583770818478,
+   "pnl_gap": 0.0,
+   "pnl_gap_share": 0.0,
+   "p50_us": 345.087,
+   "p99_us": 836.0739700000001,
+   "us_per_prediction": 134.11375033333334,
+   "example": null
+  }
+ },
+ "gate": {
+  "rows": [
+   {
+    "design": "mlp/eager_b1",
+    "label": "Live, one tick at a time, FP32",
+    "ships": false,
+    "reasons": [
+     "86.87% of predictions not bit-identical"
+    ],
+    "us_per_prediction": 45.670493638888885,
+    "p99_us": 126.16212499999999
+   },
+   {
+    "design": "mlp/microbatch",
+    "label": "Live, micro-batched across instruments",
+    "ships": false,
+    "reasons": [
+     "74.24% of predictions not bit-identical"
+    ],
+    "us_per_prediction": 23.505140277777777,
+    "p99_us": 222.51766499999994
+   },
+   {
+    "design": "mlp/fixed_shape",
+    "label": "Live, micro-batch padded to a fixed shape",
+    "ships": true,
+    "reasons": [],
+    "us_per_prediction": 28.42213622222222,
+    "p99_us": 200.69273500000003
+   },
+   {
+    "design": "mlp/compiled",
+    "label": "Live, torch.compile, one tick",
+    "ships": false,
+    "reasons": [
+     "89.48% of predictions not bit-identical"
+    ],
+    "us_per_prediction": 54.13973838888889,
+    "p99_us": 172.47287999999955
+   },
+   {
+    "design": "mlp/bf16",
+    "label": "Live, BF16 autocast",
+    "ships": false,
+    "reasons": [
+     "137 decisions differ from the backtest",
+     "100.00% of predictions not bit-identical"
+    ],
+    "us_per_prediction": 113.22448158333333,
+    "p99_us": 302.16463
+   },
+   {
+    "design": "mlp/int8",
+    "label": "Live, INT8 weights (per channel)",
+    "ships": false,
+    "reasons": [
+     "232 decisions differ from the backtest",
+     "100.00% of predictions not bit-identical"
+    ],
+    "us_per_prediction": 47.28267455555556,
+    "p99_us": 125.4371749999995
+   },
+   {
+    "design": "mlp/incremental_features",
+    "label": "Live, hand-written incremental features",
+    "ships": false,
+    "reasons": [
+     "98.03% of predictions not bit-identical"
+    ],
+    "us_per_prediction": 40.9733641388889,
+    "p99_us": 90.76526999999979
+   },
+   {
+    "design": "attention/recompute",
+    "label": "Live, recompute the window each tick",
+    "ships": false,
+    "reasons": [
+     "77.37% of predictions not bit-identical"
+    ],
+    "us_per_prediction": 141.51053047222223,
+    "p99_us": 420.80842999999953
+   },
+   {
+    "design": "attention/kv_cache",
+    "label": "Live, KV cache",
+    "ships": false,
+    "reasons": [
+     "83.15% of predictions not bit-identical",
+     "p99 1054 \u00b5s over the 1000 \u00b5s budget"
+    ],
+    "us_per_prediction": 146.08588583333335,
+    "p99_us": 1054.4155349999999
+   },
+   {
+    "design": "attention/kv_cache_fixed",
+    "label": "Live, KV cache, keys computed at a fixed shape",
+    "ships": true,
+    "reasons": [],
+    "us_per_prediction": 134.11375033333334,
+    "p99_us": 836.0739700000001
+   }
+  ],
+  "chosen": {
+   "mlp": "mlp/fixed_shape",
+   "attention": "attention/kv_cache_fixed"
+  },
+  "fastest": {
+   "mlp": "mlp/microbatch",
+   "attention": "attention/kv_cache_fixed"
+  }
+ },
+ "context_sweep": null
+}
